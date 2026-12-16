@@ -31,7 +31,7 @@
 
 library(readr)
 library(dplyr)
-library(challengetools)
+# library(challengetools)
 
 theme <- "water"                      # prefix of the file names (as forecast.R's)
 model_id <- "example_air2water"       # must match challenge-model.yaml
