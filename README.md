@@ -111,21 +111,6 @@ changes to a file it has read. The model is a simple one on purpose: replace the
 "Forecast" section of `forecast.R` with your own (other GEFS variables, a better regression, a
 process model) and keep the rest.
 
-### Python only
-
-`forecast.py` is the same model written in Python, for people who do not use R. It uses
-the weather reader directly (`from challenge_tools import weather`), fits the regressions with NumPy, and
-writes the same file, with the same environment variables (`REFERENCE_DATE`, `TARGETS_URL`,
-`SITES_URL`, `TRAIN_DAYS`, `WEATHER_VARIABLES`, `VARIABLES`, `MAX_STALE_DAYS`, `FORCE`, `S3_KEY` and
-`S3_SECRET`). With a private
-bucket it reads the targets through `boto3` with the key, so it needs no extra program. The
-targets are read as a parquet file (the challenge's native format, with `pyarrow`; a CSV copy of
-the same rows is in the `targets-csv` folder of the bucket if you prefer it). The
-two versions give the same regressions; the 31 members differ only in their random draws.
-They write the same file name, so use one of them for a given model. To run the Python one
-every day use `.github/workflows/forecast-python.yml` instead of `forecast.yml`; it needs
-no container and no R.
-
 ### Choosing weather variables
 
 GEFS has 27 variables (air temperature at 2 m and 80 m, humidity, wind components at 10, 80
@@ -329,16 +314,6 @@ trial run that only makes, checks and scores them. A file that exists is kept un
 
 These need a challenge-tools release that has `challenge reforecast` (newer than the version pinned in
 `requirements.txt` and the workflows).
-
-## Submitting from Hugging Face (or GitLab, Bitbucket, Codeberg)
-
-The challenge reads any public git repository, so the repository can be on another host.
-On Hugging Face, make a dataset or model repository, put `challenge-model.yaml` at its top
-and the forecast files in `forecasts/`, and register its address
-(`https://huggingface.co/datasets/<you>/<name>`). Hugging Face stores `.gz`, `.parquet` and
-files over 10 MB with Git LFS; the challenge follows those pointers, so a `.csv.gz` works.
-Run the forecast wherever you like (a scheduled Space or job, or a GitHub Action that
-pushes to the Hub) and commit the new file; `challenge cleanup` also handles LFS files.
 
 ## Submitting from your own computer
 
